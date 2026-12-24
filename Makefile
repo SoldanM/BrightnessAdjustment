@@ -44,12 +44,12 @@ DATA_DIR = data
 LIB_DIR = lib
 
 # Define the source and target
-SRC    = $(SRC_DIR)/imageRotationNPP.cpp
-TARGET = $(BIN_DIR)/imageRotationNPP
+SRC    = $(SRC_DIR)/brightnessAdjustment.cpp
+TARGET = $(BIN_DIR)/brightnessAdjustment
 
 # Input / output images for "make run" (override: make run INPUT=... OUTPUT=...)
-INPUT  ?= $(DATA_DIR)/Lena_gray.png
-OUTPUT ?= $(DATA_DIR)/Lena_rotated.pgm
+ARGS ?= $(DATA_DIR)/Lena.png
+
 # Define the default rule
 all: $(TARGET)
 build: all
@@ -58,6 +58,9 @@ build: all
 $(TARGET): $(SRC)
 	mkdir -p $(BIN_DIR)
 	$(NVCC) $(CXXFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+
+run: $(TARGET)
+	./$(TARGET) $(ARGS)
 
 # Clean up
 clean:
