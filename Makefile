@@ -34,7 +34,7 @@
 # Define the compiler and flags
 NVCC = /usr/local/cuda/bin/nvcc
 CXX = g++
-CXXFLAGS = -std=c++11 -I/usr/local/cuda/include -Iinclude
+CXXFLAGS = -std=c++11 -I/usr/local/cuda/include -Iinclude -ICommon -ICommon/UtilNPP
 LDFLAGS = -L/usr/local/cuda/lib64 -lcudart -lnppc -lnppial -lnppicc -lnppidei -lnppif -lnppig -lnppim -lnppist -lnppisu -lnppitc
 
 # Define directories
@@ -43,8 +43,16 @@ BIN_DIR = bin
 DATA_DIR = data
 LIB_DIR = lib
 
+# Define the source and target
+SRC    = $(SRC_DIR)/imageRotationNPP.cpp
+TARGET = $(BIN_DIR)/imageRotationNPP
+
+# Input / output images for "make run" (override: make run INPUT=... OUTPUT=...)
+INPUT  ?= $(DATA_DIR)/Lena_gray.png
+OUTPUT ?= $(DATA_DIR)/Lena_rotated.pgm
 # Define the default rule
 all: $(TARGET)
+build: all
 
 # Rule for building the target executable
 $(TARGET): $(SRC)
